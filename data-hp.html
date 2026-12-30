@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Spesifikasi Lengkap HP</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #05070a;
+        color: #fff;
+        font-family: "Russo One", system-ui, sans-serif;
+        text-shadow:
+          -1px -1px 0 #000,
+          1px -1px 0 #000,
+          -1px 1px 0 #000,
+          1px 1px 0 #000;
+      }
+      .wrap {
+        max-width: 480px;
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+        background: #07090f;
+        border-bottom: 1px solid #333;
+      }
+      input {
+        width: 100%;
+        height: 46px;
+        padding: 0 12px;
+        font: 16px system-ui, sans-serif;
+        text-align: center;
+        color: #fff;
+        background: #222;
+        border: 1px solid #444;
+        border-radius: 8px;
+      }
+      input:focus {
+        outline: none;
+        border-color: #ff2d2d;
+      }
+      input:disabled {
+        opacity: 0.5;
+      }
+      main {
+        padding: 10px 10px calc(20px + env(safe-area-inset-bottom));
+      }
+      #status {
+        margin: 24px 0;
+        text-align: center;
+        font: 14px system-ui, sans-serif;
+        color: #bbb;
+      }
+      #status:empty {
+        display: none;
+      }
+      #status.loading::before {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 10px;
+        border: 4px solid #333;
+        border-top-color: #ff2d2d;
+        border-radius: 50%;
+        animation: putar 0.8s linear infinite;
+      }
+      @keyframes putar {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .page {
+        padding: 18px 14px;
+        background: rgba(0, 0, 0, 0.78);
+        border: 2px solid #333;
+        border-radius: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+      }
+      .ringkas {
+        display: grid;
+        grid-template-columns: 36% minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .foto {
+        display: block;
+        width: 100%;
+        height: 180px;
+        margin-bottom: 8px;
+        object-fit: contain;
+      }
+      .beli {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        min-height: 40px;
+        margin-bottom: 16px;
+        padding: 4px;
+        font: inherit;
+        font-size: 0.75rem;
+        color: #d73f1f;
+        text-shadow: none;
+        background: #fff;
+        border: 2px solid #f4511e;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .beli img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+      .donut {
+        position: relative;
+        width: 100%;
+        max-width: 140px;
+        aspect-ratio: 1;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: conic-gradient(#ff2d2d calc(var(--p) * 1%), #222 0);
+      }
+      .donut::before {
+        content: "";
+        position: absolute;
+        inset: 21%;
+        border-radius: 50%;
+        background: #000;
+      }
+      .donut img {
+        position: absolute;
+        inset: 27%;
+        width: 46%;
+        height: 46%;
+        object-fit: contain;
+      }
+      .donut span {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font-size: 0.8rem;
+      }
+      .tengah {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+      .baris {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .baris > img {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+      }
+      .bar {
+        flex: 1;
+        height: 18px;
+        overflow: hidden;
+        font-size: 0.7rem;
+        background: #222;
+        border: 1px solid #444;
+        border-radius: 6px;
+      }
+      .fill {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: var(--w);
+        min-width: 28px;
+        height: 100%;
+        padding-right: 4px;
+        background: #ff2d2d;
+        animation: isi 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @keyframes isi {
+        from {
+          width: 0;
+        }
+      }
+      .label {
+        margin: 4px 0 12px;
+        font: 11px/1.4 system-ui, sans-serif;
+        color: #ccc;
+        overflow-wrap: anywhere;
+      }
+      .catatan {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1px solid #333;
+        border-left: 4px solid var(--warna);
+        border-radius: 8px;
+      }
+      .catatan h2 {
+        margin: 0 0 4px;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--warna);
+      }
+      .catatan p {
+        margin: 0;
+        font: 13px/1.5 system-ui, sans-serif;
+        color: #ddd;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fill {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="asset/latar.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <script src="asset/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="back" href="index.html">&larr; Kembali</a>
+        <input
+          id="hp"
+          list="hpList"
+          placeholder="Cari HP..."
+          aria-label="Nama HP"
+          autocomplete="off"
+          disabled
+        />
+        <datalist id="hpList"></datalist>
+      </header>
+      <main>
+        <p id="status" class="loading" role="status">Memuat data...</p>
+        <div id="pages"></div>
+      </main>
+    </div>
+
+    <script>
+      const SHEET_ID = "179lVPxDattaRUXV2PpfDkn9dalzB80NTG7OC4vz6fmo";
+      const GID = "0";
+      const URLS = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${GID}`,
+      ];
+      const DEFAULT_IMG = "asset/icon/phonedefault.png";
+      const IMG_DIR = "smartphones/";
+      const $ = (id) => document.getElementById(id);
+      let data = [];
+      let shown = null;
+
+      // ---------- Memuat data ----------
+      function parseCSV(text) {
+        const rows = [[]];
+        let cell = "",
+          quoted = false;
+        text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (quoted) {
+            if (c === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (c === '"') quoted = false;
+            else cell += c;
+          } else if (c === '"') quoted = true;
+          else if (c === ",") {
+            rows.at(-1).push(cell);
+            cell = "";
+          } else if (c === "\n") {
+            rows.at(-1).push(cell);
+            cell = "";
+            rows.push([]);
+          } else cell += c;
+        }
+        rows.at(-1).push(cell);
+        const head = rows.shift().map((h) => h.trim());
+        return rows
+          .map((r) =>
+            Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])),
+          )
+          .filter((r) => r["Nama Smartphone"]);
+      }
+
+      function setStatus(text, loading) {
+        $("status").className = loading ? "loading" : "";
+        $("status").textContent = text;
+      }
+
+      function use(text) {
+        const rows = parseCSV(text);
+        if (!rows.length || !("Skor AnTuTu" in rows[0]))
+          throw new Error("Kolom tidak sesuai");
+        data = rows;
+        $("hpList").replaceChildren(
+          ...data.map((r) => new Option("", r["Nama Smartphone"])),
+        );
+        $("hp").disabled = false;
+        setStatus("Pilih HP untuk melihat spesifikasinya.");
+        // Nama HP dari halaman pencarian: data-hp.html?hp=Nama
+        const dipilih = new URLSearchParams(location.search).get("hp");
+        if (dipilih) $("hp").value = dipilih;
+        update();
+      }
+
+      // Cadangan tanpa fetch, supaya tetap jalan saat dibuka sebagai file lokal
+      function loadScript() {
+        return new Promise((resolve, reject) => {
+          const tag = document.createElement("script");
+          const timer = setTimeout(
+            () => done(reject, new Error("Waktu habis")),
+            20000,
+          );
+          function done(fn, value) {
+            clearTimeout(timer);
+            tag.remove();
+            fn(value);
+          }
+          window.terimaSheet = (res) =>
+            res.status === "error"
+              ? done(reject, new Error("Akses ditolak"))
+              : done(resolve, res.table);
+          tag.onerror = () => done(reject, new Error("Tidak bisa terhubung"));
+          tag.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&headers=1&tqx=responseHandler:terimaSheet&t=${Date.now()}`;
+          document.head.append(tag);
+        });
+      }
+
+      function tableToCSV(table) {
+        const head = table.cols.map((c) => c.label);
+        // Google mengosongkan teks/angka campuran di satu kolom; resolusi video dipulihkan dari skornya
+        const video = { 60: "1080", 80: "2K", 90: "4K", 100: "8K" };
+        const rows = table.rows.map((r) => {
+          const o = head.map((h, i) => String(r.c[i]?.v ?? ""));
+          const i = head.indexOf("Rekaman Video");
+          if (i >= 0 && !o[i])
+            o[i] = video[o[head.indexOf("Skor Rekaman Video")]] || "";
+          return o;
+        });
+        return [head, ...rows]
+          .map((r) => r.map((v) => `"${v.replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+      }
+
+      async function load() {
+        for (const url of location.protocol === "file:" ? [] : URLS) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(res.status);
+            use(await res.text());
+            return;
+          } catch (e) {
+            console.warn(url, e);
+          }
+        }
+        try {
+          use(tableToCSV(await loadScript()));
+        } catch (e) {
+          setStatus(
+            `Gagal memuat (${e.message}). Periksa internet lalu muat ulang halaman.`,
+          );
+        }
+      }
+
+      // ---------- Helper dan skor ----------
+      const num = (v) => {
+        let t = String(v ?? "").trim();
+        if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");
+        return Number(t.replace(",", ".")) || 0;
+      };
+      const esc = (v) =>
+        String(v).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const txt = (v) => (v === "" || v == null ? "-" : esc(v));
+      const rp = (v) => (txt(v) === "-" ? "-" : num(v).toLocaleString("id-ID"));
+      const yes = (v) => /^(ya|ada|1)$/i.test(v || "");
+
+      const WEIGHTS = {
+        chipset: [["Skor AnTuTu", 1]],
+        memory: [
+          ["Skor RAM", 0.25],
+          ["Skor Tipe RAM", 0.25],
+          ["Skor Storage", 0.25],
+          ["Skor Tipe Storage", 0.25],
+        ],
+        camera: [
+          ["Skor Sensor", 0.45],
+          ["Skor Stabilisasi", 0.2],
+          ["Skor Kamera Utama", 0.1],
+          ["Skor Zoom", 0.1],
+          ["Skor Rekaman Video", 0.05],
+          ["Skor Kamera Depan", 0.05],
+          ["Skor Kamera Kedua", 0.05],
+        ],
+        display: [
+          ["Skor Tipe Layar", 0.4],
+          ["Skor Refresh Rate", 0.3],
+          ["Skor Kecerahan", 0.2],
+          ["Skor Pelindung Layar", 0.1],
+        ],
+        battery: [
+          ["Skor Baterai", 0.4],
+          ["Skor Cable Charger", 0.4],
+          ["Skor Wireless Charger", 0.1],
+          ["Skor Bypass Charging", 0.1],
+        ],
+        fitur: [
+          ["Skor Nilai Fitur", 0.7],
+          ["Skor Tahun", 0.1],
+          ["Skor IP Rating", 0.1],
+          ["Skor OS", 0.05],
+          ["Skor NFC", 0.05],
+        ],
+        antutu: [["Skor AnTuTu", 1]],
+        harga: [["Skor Harga", 1]],
+      };
+
+      // ---------- Foto HP ----------
+      // Kolom images boleh berisi nama file, path (mis. storage/smartphones/a.png) atau URL penuh.
+      // Jika isinya lebih dari satu gambar, yang dipakai gambar pertama.
+      // URL yang mengarah ke folder smartphones diambil dari folder lokal; URL lain dipakai apa adanya.
+      function fotoHP(s) {
+        const kolom = Object.keys(s).find((k) =>
+          /^(images?|gambar|foto)$/i.test(k),
+        );
+        const isi = (s[kolom] || "").replace(/\\\//g, "/");
+        const url = isi.match(/https?:\/\/[^\s"'\],;|]+/i)?.[0];
+        if (url && !url.includes("/" + IMG_DIR)) return url;
+        const file = isi.match(
+          /[^\\\/"'\[\],;|\r\n]+?\.(png|jpe?g|webp|gif|avif)/i,
+        )?.[0];
+        return file
+          ? IMG_DIR + encodeURIComponent(file.trim())
+          : url || DEFAULT_IMG;
+      }
+
+      // ---------- Link affiliate Shopee ----------
+      function linkAffiliate(s) {
+        const kolom = Object.keys(s).find((k) => /link.*af+il/i.test(k));
+        const isi = (s[kolom] || "").trim();
+        const url = isi.match(/https?:\/\/[^\s"'<>]+/i)?.[0];
+        if (url) return url;
+        // Link tanpa https://, mis. s.shopee.co.id/abc
+        return /^([\w-]+\.)+[a-z]{2,}\/\S*$/i.test(isi) ? "https://" + isi : "";
+      }
+
+      function bukaShopee(s) {
+        const link = linkAffiliate(s);
+        if (!link) {
+          alert("link belum tersedia");
+          return;
+        }
+        window.open(link, "_blank", "noopener,noreferrer");
+      }
+
+      // ---------- Tampilan ringkasan ----------
+      function render(s) {
+        const sc = {};
+        for (const k in WEIGHTS)
+          sc[k] = Math.round(
+            WEIGHTS[k].reduce((t, [c, w]) => t + num(s[c]) * w, 0) + 1e-9,
+          );
+        const v = (c) => txt(s[c]);
+        const name = v("Nama Smartphone");
+        const src = fotoHP(s);
+        const nfc = yes(s["NFC"]) ? "Ada" : "Tidak";
+        const bypass = yes(s["Bypass Charging"]) ? "Ya" : "Tidak";
+
+        const row = (icon, n, label) =>
+          `<div class="baris"><img src="asset/icon/${icon}.png" alt="" /><div class="bar"><div class="fill" style="--w:${Math.min(n, 100)}%">${n}</div></div></div><div class="label">${label}</div>`;
+
+        // Angka AnTuTu diletakkan di jalur donat, sedikit sebelum ujung busur merah
+        const sudut =
+          (Math.max(Math.min(sc.antutu, 100) * 3.6 - 16, 16) * Math.PI) / 180;
+        const posisi = `left:${50 + 39.5 * Math.sin(sudut)}%;top:${50 - 39.5 * Math.cos(sudut)}%`;
+        $("pages").innerHTML = `<section class="page">
+          <h1>${name}</h1>
+          <div class="ringkas">
+            <div>
+              <img class="foto" src="${esc(src)}" alt="${name}" onerror="this.onerror=null;this.src='${DEFAULT_IMG}'" />
+              <button type="button" class="beli" id="beli"><img src="asset/icon/icon_shopee.png" alt="" />Cek Harga</button>
+              <div class="donut" style="--p:${sc.antutu}"><img src="asset/icon/Antutu.png" alt="AnTuTu" /><span style="${posisi}">${sc.antutu}</span></div>
+              <div class="tengah">± ${rp(s["AnTuTu"])}</div>
+              <div class="label">${v("Keunikan")}</div>
+            </div>
+            <div>
+              ${row("Chipset", sc.chipset, v("Chipset"))}
+              ${row("Memory", sc.memory, `${v("RAM")} GB / ${v("Tipe RAM")} | ${v("Storage")} GB / ${v("Tipe Storage")}`)}
+              ${row("Camera", sc.camera, `${v("Kamera Utama (MP)")} MP | ${v("Kamera Depan (MP)")} MP | ${v("Sensor")} | ${v("Stabilisasi")} | ${v("Zoom")} | ${v("Rekaman Video")}`)}
+              ${row("Layar", sc.display, `${v("Tipe Layar")} | ${v("Refresh Rate")} Hz | ${v("Kecerahan (Nits)")} Nits | ${v("Pelindung Layar")}`)}
+              ${row("Batrai", sc.battery, `${v("Baterai")} mAh | ${v("Cable Charger (W)")} W | WL ${num(s["Wireless Charger (W)"])} W | Bypass: ${bypass}`)}
+              ${row("Fitur_tambahan", sc.fitur, `NFC: ${nfc} | ${v("IP Rating")} | ${v("Fitur Tambahan")} | ${v("OS")}`)}
+              ${row("harga", sc.harga, `Rp ${rp(s["Harga"])}`)}
+            </div>
+          </div>
+          <div class="catatan" style="--warna: #3ddc84"><h2>KELEBIHAN</h2><p>${v("Kelebihan")}</p></div>
+          <div class="catatan" style="--warna: #ff5c5c"><h2>KEKURANGAN</h2><p>${v("Kekurangan")}</p></div>
+        </section>`;
+        $("beli").onclick = () => bukaShopee(s);
+      }
+
+      function update() {
+        const name = $("hp").value.trim().toLowerCase();
+        const hp = data.find(
+          (r) => r["Nama Smartphone"].toLowerCase() === name,
+        );
+        if (hp === shown) return;
+        shown = hp;
+        if (!hp) {
+          $("pages").replaceChildren();
+          setStatus("Pilih HP untuk melihat spesifikasinya.");
+          return;
+        }
+        setStatus("");
+        render(hp);
+        // Tutup keyboard Android, kecuali masih ada nama lain yang berawalan sama
+        const lanjutan = data.some((r) => {
+          const n = r["Nama Smartphone"].toLowerCase();
+          return n !== name && n.startsWith(name);
+        });
+        if (!lanjutan) $("hp").blur();
+        scrollTo(0, 0);
+      }
+
+      $("hp").oninput = update;
+      // Ketuk kolom untuk langsung mengganti nama HP
+      $("hp").onfocus = () => $("hp").select();
+      load();
+    </script>
+  </body>
+</html>

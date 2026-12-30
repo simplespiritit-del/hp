@@ -1,0 +1,83 @@
+/* Latar grid blueprint gelap, dipakai semua halaman */
+
+/* Tombol kembali */
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  grid-column: 1 / -1;
+  gap: 6px;
+  min-height: 36px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  font: 600 14px system-ui, sans-serif;
+  color: #e6edf3;
+  text-shadow: none;
+  text-decoration: none;
+  background: #1d2933;
+  border: 1px solid #2a3844;
+  border-radius: 8px;
+}
+.back:hover,
+.back:focus-visible {
+  border-color: #7ab8ff;
+}
+body {
+  background: #05070a;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Garis kecil tiap 24px, garis besar tiap 120px */
+body::before {
+  inset: -120px 0 0 -120px;
+  background-image:
+    linear-gradient(rgba(80, 140, 230, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 140, 230, 0.22) 1px, transparent 1px),
+    linear-gradient(rgba(80, 140, 230, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 140, 230, 0.09) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  animation: geser 12s linear infinite;
+}
+/* Cahaya pemindai yang turun dari atas ke bawah */
+body::after {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(
+    transparent,
+    rgba(60, 140, 255, 0.16),
+    transparent
+  );
+  animation: pindai 6s linear infinite;
+}
+@keyframes geser {
+  to {
+    transform: translate(120px, 120px);
+  }
+}
+@keyframes pindai {
+  from {
+    transform: translateY(-180px);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+  body::after {
+    display: none;
+  }
+}

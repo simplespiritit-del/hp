@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Perbandingan HP</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: "Russo One", system-ui, sans-serif;
+      }
+      .mobile-frame {
+        max-width: 480px;
+        margin: auto;
+      }
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+        gap: 6px;
+        align-items: end;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 10px;
+        background: #07090f;
+        border-bottom: 1px solid #333;
+      }
+      .img-preview-box {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+      }
+      .img-preview-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      input {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        padding: 0 8px;
+        font: 14px system-ui, sans-serif;
+        text-overflow: ellipsis;
+        text-align: center;
+        color: #fff;
+        background: #222;
+        border: 1px solid #444;
+        border-radius: 8px;
+      }
+      input:focus {
+        outline: none;
+        background: #333;
+      }
+      #hp1:focus {
+        border-color: #0047ff;
+      }
+      #hp2:focus {
+        border-color: #ff2d2d;
+      }
+      .beli {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 36px;
+        margin-top: 6px;
+        font: inherit;
+        font-size: 0.8rem;
+        color: #d73f1f;
+        background: #fff;
+        border: 2px solid #f4511e;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .beli img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+      .beli:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .vs {
+        align-self: center;
+        text-align: center;
+        font-size: 1rem;
+        color: #ffd700;
+      }
+      .body {
+        padding: 10px 10px calc(20px + env(safe-area-inset-bottom));
+      }
+      #status {
+        margin: 0 0 14px;
+        text-align: center;
+        font: 12px system-ui, sans-serif;
+        color: #aaa;
+      }
+      #status:empty {
+        display: none;
+      }
+      #status.loading::before {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin: 6px auto 10px;
+        border: 4px solid #262b36;
+        border-top-color: #0047ff;
+        border-right-color: #ff2d2d;
+        border-radius: 50%;
+        animation: putar 0.8s linear infinite;
+      }
+      @keyframes putar {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      input:disabled {
+        opacity: 0.5;
+      }
+      .section {
+        margin-bottom: 10px;
+        padding: 10px;
+        background: rgba(15, 18, 24, 0.82);
+        border: 1px solid #262b36;
+        border-radius: 14px;
+      }
+      h2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 8px;
+        font-size: 0.85rem;
+        font-weight: 400;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      h2 img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+      .section:not(.total) h2 img {
+        filter: grayscale(1) brightness(2);
+      }
+      .bar {
+        display: flex;
+        height: 26px;
+        overflow: hidden;
+        border-radius: 50px;
+        background: #333;
+      }
+      .seg {
+        display: flex;
+        align-items: center;
+        flex: 1 1 0;
+        min-width: 44px;
+        padding: 0 12px;
+        font-size: 0.8rem;
+        text-shadow: 1px 1px 2px #000;
+        transition: flex-grow 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .blue {
+        background: #0047ff;
+      }
+      .red {
+        background: #ff2d2d;
+        justify-content: flex-end;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 8px;
+      }
+      .spec {
+        font: 13px/1.45 system-ui, sans-serif;
+        color: #e6e6e6;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      .spec:last-child {
+        text-align: right;
+      }
+      .total {
+        border-color: #ffd700;
+      }
+      .total h2 {
+        color: #ffd700;
+      }
+      .total .bar {
+        height: 34px;
+      }
+      .total .seg {
+        font-size: 1rem;
+      }
+      @media (orientation: landscape) and (max-height: 500px) {
+        .img-preview-box {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .seg {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="asset/latar.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <script src="asset/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="mobile-frame">
+      <header class="sticky-header">
+        <a class="back" href="index.html">&larr; Kembali</a>
+        <div>
+          <div class="img-preview-box">
+            <img id="preview-hp1" src="asset/icon/phonedefault.png" alt="HP 1" />
+          </div>
+          <input
+            id="hp1"
+            disabled
+            list="hpList"
+            placeholder="Device 1..."
+            aria-label="HP 1"
+            autocomplete="off"
+          />
+          <button type="button" class="beli" id="beli1" disabled>
+            <img src="asset/icon/icon_shopee.png" alt="" />Cek Harga
+          </button>
+        </div>
+        <div class="vs">VS</div>
+        <div>
+          <div class="img-preview-box">
+            <img id="preview-hp2" src="asset/icon/phonedefault.png" alt="HP 2" />
+          </div>
+          <input
+            id="hp2"
+            disabled
+            list="hpList"
+            placeholder="Device 2..."
+            aria-label="HP 2"
+            autocomplete="off"
+          />
+          <button type="button" class="beli" id="beli2" disabled>
+            <img src="asset/icon/icon_shopee.png" alt="" />Cek Harga
+          </button>
+        </div>
+        <datalist id="hpList"></datalist>
+      </header>
+
+      <main class="body">
+        <p id="status" class="loading" role="status">Memuat data...</p>
+        <div id="chart"></div>
+      </main>
+    </div>
+
+    <script>
+      const SHEET_ID = "179lVPxDattaRUXV2PpfDkn9dalzB80NTG7OC4vz6fmo";
+      const GID = "0";
+      const URLS = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${GID}`,
+      ];
+      const DEFAULT_IMG = "asset/icon/phonedefault.png";
+      const IMG_DIR = "smartphones/";
+      const $ = (id) => document.getElementById(id);
+      let data = [];
+
+      // ---------- Komponen: kunci, nama, ikon ----------
+      const PARTS = [
+        ["chipset", "Chipset", "Chipset"],
+        ["memory", "Memory", "Memory"],
+        ["camera", "Camera", "Camera"],
+        ["display", "Layar", "Layar"],
+        ["battery", "Baterai", "Batrai"],
+        ["fitur", "Fitur", "Fitur_tambahan"],
+        ["harga", "Harga", "harga"],
+      ];
+
+      // Bingkai grafik dibuat sekali, sehingga langsung tampil dan bisa dianimasikan
+      const bar = (k) =>
+        `<div class="bar"><div class="seg blue" id="bar1-${k}"><span id="score1-${k}">0</span></div><div class="seg red" id="bar2-${k}"><span id="score2-${k}">0</span></div></div>`;
+
+      const title = (icon, label) =>
+        `<h2><img src="asset/icon/${icon}.png" alt="" />${label}</h2>`;
+
+      // Total score di bagian paling akhir
+      $("chart").innerHTML =
+        PARTS.map(
+          ([k, label, icon]) => `<section class="section">${title(icon, label)}${bar(k)}
+          <div class="row">
+            <div class="spec" id="text1-${k}">-</div>
+            <div class="spec" id="text2-${k}">-</div>
+          </div></section>`,
+        ).join("") +
+        `<section class="section total">${title("Trofi", "Total Score")}${bar("total")}</section>`;
+
+      // ---------- Memuat data ----------
+      function parseCSV(text) {
+        const rows = [[]];
+        let cell = "",
+          quoted = false;
+        text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (quoted) {
+            if (c === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (c === '"') quoted = false;
+            else cell += c;
+          } else if (c === '"') quoted = true;
+          else if (c === ",") {
+            rows.at(-1).push(cell);
+            cell = "";
+          } else if (c === "\n") {
+            rows.at(-1).push(cell);
+            cell = "";
+            rows.push([]);
+          } else cell += c;
+        }
+        rows.at(-1).push(cell);
+        const head = rows.shift().map((h) => h.trim());
+        return rows
+          .map((r) =>
+            Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])),
+          )
+          .filter((r) => r["Nama Smartphone"]);
+      }
+
+      function use(text) {
+        const rows = parseCSV(text);
+        if (!rows.length || !("Skor AnTuTu" in rows[0]))
+          throw new Error("Kolom tidak sesuai");
+        data = rows;
+        $("hpList").replaceChildren(
+          ...data.map((r) => new Option("", r["Nama Smartphone"])),
+        );
+        $("status").className = "";
+        $("status").textContent = "";
+        $("hp1").disabled = $("hp2").disabled = false;
+        update();
+      }
+
+      // Cadangan tanpa fetch, supaya tetap jalan saat dibuka sebagai file lokal
+      function loadScript() {
+        return new Promise((resolve, reject) => {
+          const tag = document.createElement("script");
+          const timer = setTimeout(
+            () => done(reject, new Error("Waktu habis")),
+            20000,
+          );
+          function done(fn, value) {
+            clearTimeout(timer);
+            tag.remove();
+            fn(value);
+          }
+          window.terimaSheet = (res) =>
+            res.status === "error"
+              ? done(reject, new Error("Akses ditolak"))
+              : done(resolve, res.table);
+          tag.onerror = () => done(reject, new Error("Tidak bisa terhubung"));
+          tag.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&headers=1&tqx=responseHandler:terimaSheet&t=${Date.now()}`;
+          document.head.append(tag);
+        });
+      }
+
+      function tableToCSV(table) {
+        const head = table.cols.map((c) => c.label);
+        // Google mengosongkan teks/angka campuran di satu kolom; resolusi video dipulihkan dari skornya
+        const video = { 60: "1080", 80: "2K", 90: "4K", 100: "8K" };
+        const rows = table.rows.map((r) => {
+          const o = head.map((h, i) => String(r.c[i]?.v ?? ""));
+          const i = head.indexOf("Rekaman Video");
+          if (i >= 0 && !o[i])
+            o[i] = video[o[head.indexOf("Skor Rekaman Video")]] || "";
+          return o;
+        });
+        return [head, ...rows]
+          .map((r) => r.map((v) => `"${v.replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+      }
+
+      async function load() {
+        for (const url of location.protocol === "file:" ? [] : URLS) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(res.status);
+            use(await res.text());
+            return;
+          } catch (e) {
+            console.warn(url, e);
+          }
+        }
+        try {
+          use(tableToCSV(await loadScript()));
+        } catch (e) {
+          $("status").className = "";
+          $("status").textContent =
+            `Gagal memuat (${e.message}). Periksa internet lalu muat ulang halaman.`;
+        }
+      }
+
+      // ---------- Hitung skor (bobot sama dengan SmartphonePromptService) ----------
+      const num = (v) => {
+        let t = String(v ?? "").trim();
+        if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");
+        return Number(t.replace(",", ".")) || 0;
+      };
+      const txt = (v) => (v === "" || v == null ? "-" : v);
+      const rp = (v) => (txt(v) === "-" ? "-" : num(v).toLocaleString("id-ID"));
+      const round = (n) => Math.round(n + 1e-9);
+      const BOBOT = {
+        antutu: 0.3125,
+        camera: 0.1875,
+        display: 0.1875,
+        battery: 0.125,
+        memory: 0.125,
+        fitur: 0.0625,
+      };
+      const WEIGHTS = {
+        chipset: [["Skor AnTuTu", 1]],
+        memory: [
+          ["Skor RAM", 0.25],
+          ["Skor Tipe RAM", 0.25],
+          ["Skor Storage", 0.25],
+          ["Skor Tipe Storage", 0.25],
+        ],
+        camera: [
+          ["Skor Sensor", 0.45],
+          ["Skor Stabilisasi", 0.2],
+          ["Skor Kamera Utama", 0.1],
+          ["Skor Zoom", 0.1],
+          ["Skor Rekaman Video", 0.05],
+          ["Skor Kamera Depan", 0.05],
+          ["Skor Kamera Kedua", 0.05],
+        ],
+        display: [
+          ["Skor Tipe Layar", 0.4],
+          ["Skor Refresh Rate", 0.3],
+          ["Skor Kecerahan", 0.2],
+          ["Skor Pelindung Layar", 0.1],
+        ],
+        battery: [
+          ["Skor Baterai", 0.4],
+          ["Skor Cable Charger", 0.4],
+          ["Skor Wireless Charger", 0.1],
+          ["Skor Bypass Charging", 0.1],
+        ],
+        fitur: [
+          ["Skor Nilai Fitur", 0.7],
+          ["Skor Tahun", 0.1],
+          ["Skor IP Rating", 0.1],
+          ["Skor OS", 0.05],
+          ["Skor NFC", 0.05],
+        ],
+        antutu: [["Skor AnTuTu", 1]],
+        harga: [["Skor Harga", 1]],
+      };
+
+      function scores(s) {
+        const sc = {};
+        for (const k in WEIGHTS)
+          sc[k] = round(WEIGHTS[k].reduce((t, [c, w]) => t + num(s[c]) * w, 0));
+        sc.total = round(
+          Object.entries(BOBOT).reduce((t, [k, w]) => t + sc[k] * w, 0),
+        );
+        return sc;
+      }
+
+      function specs(s) {
+        const v = (c) => txt(s[c]);
+        return {
+          chipset: `${v("Chipset")}\nAnTuTu ${rp(s["AnTuTu"])}`,
+          memory: `RAM ${v("RAM")}GB ${v("Tipe RAM")}\nStorage ${v("Storage")}GB ${v("Tipe Storage")}`,
+          camera: `Utama ${v("Kamera Utama (MP)")} MP\n${v("Sensor")}\n${v("Stabilisasi")}\nZoom ${v("Zoom")}\nDepan ${v("Kamera Depan (MP)")} MP\nVideo ${v("Rekaman Video")}`,
+          display: `${v("Tipe Layar")}\n${v("Refresh Rate")}Hz\n${v("Kecerahan (Nits)")} nits\n${v("Pelindung Layar")}`,
+          battery: `${v("Baterai")} mAh\nKabel ${v("Cable Charger (W)")}W\nWireless ${v("Wireless Charger (W)")}W\nBypass: ${v("Bypass Charging")}`,
+          fitur: `OS ${v("OS")}\nNFC: ${v("NFC")}\nIP: ${v("IP Rating")}\n${v("Fitur Tambahan")}`,
+          harga: `Rp ${rp(s["Harga"])}`,
+        };
+      }
+
+      // ---------- Foto HP ----------
+      // Kolom images boleh berisi nama file, path (mis. storage/smartphones/a.png) atau URL penuh.
+      // Jika isinya lebih dari satu gambar, yang dipakai gambar pertama.
+      // URL yang mengarah ke folder smartphones diambil dari folder lokal; URL lain dipakai apa adanya.
+      function fotoHP(s) {
+        if (!s) return DEFAULT_IMG;
+        const kolom = Object.keys(s).find((k) =>
+          /^(images?|gambar|foto)$/i.test(k),
+        );
+        const isi = (s[kolom] || "").replace(/\\\//g, "/");
+        const url = isi.match(/https?:\/\/[^\s"'\],;|]+/i)?.[0];
+        if (url && !url.includes("/" + IMG_DIR)) return url;
+        const file = isi.match(
+          /[^\\\/"'\[\],;|\r\n]+?\.(png|jpe?g|webp|gif|avif)/i,
+        )?.[0];
+        return file
+          ? IMG_DIR + encodeURIComponent(file.trim())
+          : url || DEFAULT_IMG;
+      }
+
+      // ---------- Link affiliate Shopee ----------
+      function linkAffiliate(s) {
+        const kolom = Object.keys(s).find((k) => /link.*af+il/i.test(k));
+        const isi = (s[kolom] || "").trim();
+        const url = isi.match(/https?:\/\/[^\s"'<>]+/i)?.[0];
+        if (url) return url;
+        // Link tanpa https://, mis. s.shopee.co.id/abc
+        return /^([\w-]+\.)+[a-z]{2,}\/\S*$/i.test(isi) ? "https://" + isi : "";
+      }
+
+      function bukaShopee(s) {
+        const link = linkAffiliate(s);
+        if (!link) {
+          alert("link belum tersedia");
+          return;
+        }
+        window.open(link, "_blank", "noopener,noreferrer");
+      }
+
+      // ---------- Animasi ----------
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function countTo(el, target) {
+        cancelAnimationFrame(el.frame);
+        const from = Number(el.textContent) || 0;
+        if (still || from === target) {
+          el.textContent = target;
+          return;
+        }
+        let start;
+        el.frame = requestAnimationFrame(function step(now) {
+          start ??= now;
+          const p = Math.min((now - start) / 900, 1);
+          el.textContent = Math.round(from + (target - from) * p);
+          if (p < 1) el.frame = requestAnimationFrame(step);
+        });
+      }
+
+      function update() {
+        const hp = [1, 2].map((n) => {
+          const name = $(`hp${n}`).value.trim().toLowerCase();
+          return data.find((r) => r["Nama Smartphone"].toLowerCase() === name);
+        });
+        const sc = hp.map((s) => s && scores(s));
+        const sp = hp.map((s) => s && specs(s));
+
+        for (const k of [...PARTS.map((p) => p[0]), "total"]) {
+          for (const i of [0, 1]) {
+            const n = i + 1;
+            countTo($(`score${n}-${k}`), sc[i] ? sc[i][k] : 0);
+            // Panjang bar mengikuti skor hanya jika kedua HP sudah dipilih
+            $(`bar${n}-${k}`).style.flexGrow =
+              sc[0] && sc[1] ? sc[i][k] || 1 : 1;
+            if (k !== "total")
+              $(`text${n}-${k}`).textContent = sp[i] ? sp[i][k] : "-";
+          }
+        }
+        hp.forEach((s, i) => {
+          const img = $(`preview-hp${i + 1}`);
+          const src = fotoHP(s);
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = DEFAULT_IMG;
+          };
+          if (img.getAttribute("src") !== src) img.src = src;
+          const beli = $(`beli${i + 1}`);
+          beli.disabled = !s;
+          beli.onclick = () => bukaShopee(s);
+        });
+      }
+
+      $("hp1").oninput = $("hp2").oninput = update;
+      load();
+    </script>
+  </body>
+</html>
