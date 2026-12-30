@@ -25,22 +25,31 @@ if (dialog && !terpasang) {
   const KUNCI = "ss-install-ditawarkan";
   const tombol = document.getElementById("installBtn");
   const petunjuk = document.getElementById("installHint");
+  const tombolBawah = document.getElementById("installMain");
   let prompt = null;
+  let jeda;
 
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     prompt = e;
+    tombol.hidden = false;
   });
-  addEventListener("appinstalled", () => dialog.close());
+  addEventListener("appinstalled", () => {
+    dialog.close();
+    tombolBawah.hidden = true;
+  });
 
-  tombol.onclick = async () => {
-    if (prompt) {
-      dialog.close();
-      prompt.prompt();
-      prompt = null;
-      return;
-    }
-    // Browser tidak menyediakan tombol instal otomatis (mis. iPhone)
+  // Dialog instal bawaan browser; false jika tidak tersedia
+  const instalLangsung = () => {
+    if (!prompt) return false;
+    dialog.close();
+    prompt.prompt();
+    prompt = null;
+    return true;
+  };
+
+  // Browser tidak menyediakan instal otomatis (mis. iPhone)
+  const tampilkanPetunjuk = () => {
     const ios =
       /iphone|ipad|ipod/i.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -48,6 +57,16 @@ if (dialog && !terpasang) {
       ? "Ketuk tombol Bagikan, lalu pilih \u201CTambah ke Layar Utama\u201D."
       : "Buka menu browser (\u22EE), lalu pilih \u201CInstal aplikasi\u201D atau \u201CTambahkan ke layar utama\u201D.";
     tombol.hidden = true;
+  };
+
+  tombol.onclick = () => instalLangsung() || tampilkanPetunjuk();
+
+  tombolBawah.hidden = false;
+  tombolBawah.onclick = () => {
+    clearTimeout(jeda);
+    if (instalLangsung()) return;
+    tampilkanPetunjuk();
+    dialog.showModal();
   };
   document.getElementById("installLater").onclick = () => dialog.close();
 
@@ -59,7 +78,7 @@ if (dialog && !terpasang) {
 
   if (!sudah) {
     // Jeda singkat agar browser sempat mengirim beforeinstallprompt
-    setTimeout(() => {
+    jeda = setTimeout(() => {
       dialog.showModal();
       try {
         localStorage.setItem(KUNCI, "1");
